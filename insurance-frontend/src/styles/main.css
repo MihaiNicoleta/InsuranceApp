@@ -1,0 +1,50 @@
+/* layout */
+
+.navbar {
+    height: 60px;
+    background-color: #1e293b;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.sidebar {
+    width: 220px;
+    background: #f8fafc;
+    border-right: 1px solid #ddd;
+    padding: 20px;
+}
+
+.sidebar-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+
+.main-content {
+    flex: 1;
+    padding: 24px;
+}
+
+/* menu */
+
+.menu-link {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.menu-link:hover {
+    background: #eee;
+}
+
+/* dashboard */
+
+.card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+}
