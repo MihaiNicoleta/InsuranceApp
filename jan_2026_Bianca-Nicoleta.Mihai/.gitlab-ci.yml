@@ -1,0 +1,41 @@
+image: maven:3.9-eclipse-temurin-21
+
+stages:
+  - build
+  - test
+
+cache:
+  paths:
+    - .m2/repository
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+
+build:
+  stage: build
+  tags: ["docker"]
+  script:
+    - mvn -v
+    - mvn -B -DskipTests package
+  artifacts:
+    paths:
+      - target/*.jar
+    expire_in: 1 week
+
+test:
+  stage: test
+  tags: ["docker"]
+  services:
+    - name: postgres:16-alpine
+      alias: postgres
+  variables:
+    DB_URL: "$DB_URL"
+    DB_USER: "$DB_USER"
+    DB_PASSWORD: "$DB_PASSWORD"
+    POSTGRES_DB: "$POSTGRES_DB"
+    POSTGRES_USER: "$POSTGRES_USER"
+    POSTGRES_PASSWORD: "$POSTGRES_PASSWORD"
+  script:
+    - echo "Waiting for Postgres..."
+    - sleep 5
+    - mvn -B test

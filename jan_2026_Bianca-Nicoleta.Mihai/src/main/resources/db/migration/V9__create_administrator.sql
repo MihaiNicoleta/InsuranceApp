@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS administrator (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(128) NOT NULL,
+    email VARCHAR(128) NOT NULL UNIQUE,
+    role VARCHAR(16) NOT NULL,                      -- ADMIN / MANAGER
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);

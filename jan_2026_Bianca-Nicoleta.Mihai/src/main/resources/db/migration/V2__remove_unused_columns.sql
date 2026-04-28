@@ -1,0 +1,9 @@
+-- CLIENT
+ALTER TABLE client
+DROP COLUMN IF EXISTS created_at,
+    DROP COLUMN IF EXISTS updated_at;
+
+-- BUILDING
+ALTER TABLE building
+DROP COLUMN IF EXISTS created_at,
+    DROP COLUMN IF EXISTS updated_at;
