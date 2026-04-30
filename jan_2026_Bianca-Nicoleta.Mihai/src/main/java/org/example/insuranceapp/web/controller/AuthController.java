@@ -1,6 +1,8 @@
 package org.example.insuranceapp.web.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.example.insuranceapp.domain.UserAccount;
+import org.example.insuranceapp.domain.enums.UserRole;
 import org.example.insuranceapp.repository.user.UserAccountRepository;
 import org.example.insuranceapp.security.JwtService;
 import org.example.insuranceapp.web.dto.auth.LoginResponse;
@@ -47,11 +49,31 @@ public class AuthController {
                 .findFirst()
                 .map(GrantedAuthority::getAuthority)
                 .orElse("ROLE_USER");
+        String firstName;
+        String lastName;
+        UserAccount user = userAccountRepository.findByEmailIgnoreCase(auth.getName()).orElseThrow();
+
+        if (user.getRole() == UserRole.BROKER) {
+            String fullName = user.getBroker().getName(); // ex: "Ion Popescu"
+            String[] parts = fullName.split(" ", 2);
+
+            firstName = parts[0];
+            lastName = parts.length > 1 ? parts[1] : "";
+        } else {
+            String fullName = user.getAdministrator().getName();
+            String[] parts = fullName.split(" ", 2);
+
+            firstName = parts[0];
+            lastName = parts.length > 1 ? parts[1] : "";
+        }
+
 
         return ResponseEntity.ok(new LoginResponse(
                 token,
                 auth.getName(),
-                role
+                role,
+                firstName,
+                lastName
         ));
     }
 

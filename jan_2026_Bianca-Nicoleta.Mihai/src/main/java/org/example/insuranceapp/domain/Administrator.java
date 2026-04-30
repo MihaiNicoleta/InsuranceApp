@@ -1,6 +1,7 @@
 package org.example.insuranceapp.domain;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 import org.example.insuranceapp.domain.enums.AdminRole;
 
 import java.time.Instant;
@@ -13,6 +14,7 @@ public class Administrator {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Getter
     @Column(nullable = false, length = 128)
     private String name;
 
@@ -43,4 +45,5 @@ public class Administrator {
     void preUpdate() {
         updatedAt = Instant.now();
     }
+
 }

@@ -69,5 +69,4 @@ public interface PolicyRepository extends JpaRepository<Policy, Long> {
                 where p.status = :status
             """)
     BigDecimal sumPremiumsByStatus(@Param("status") PolicyStatus status);
-
 }

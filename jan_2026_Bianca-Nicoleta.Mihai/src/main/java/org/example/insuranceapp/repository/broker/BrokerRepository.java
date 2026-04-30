@@ -1,7 +1,10 @@
 package org.example.insuranceapp.repository.broker;
 
 import org.example.insuranceapp.domain.Broker;
+import org.example.insuranceapp.domain.enums.BrokerStatus;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import java.util.List;
 import java.util.Optional;
@@ -22,4 +25,19 @@ public interface BrokerRepository extends JpaRepository<Broker, Long> {
 
     Optional<Broker> findByEmailIgnoreCase(String email);
 
+    long countBrokerByStatus(BrokerStatus status);
+
+    @Query("""
+                select 
+                    b.name,
+                    count(p.id),
+                    coalesce(sum(p.basePremium), 0)
+                from Broker b
+                left join Policy p 
+                    on p.broker = b 
+                    and p.status = org.example.insuranceapp.domain.enums.PolicyStatus.ACTIVE
+                group by b.name
+                order by coalesce(sum(p.basePremium), 0) desc
+            """)
+    List<Object[]> findTopBrokersRaw(Pageable pageable);
 }
