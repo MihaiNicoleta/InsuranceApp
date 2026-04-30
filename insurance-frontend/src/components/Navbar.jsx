@@ -26,22 +26,22 @@ const Navbar = () => {
                     </h1>
 
                     <nav className="flex items-center gap-2">
-                        <NavLink to="/dashboard" className={navClass}>
+                        <NavLink to="/broker/dashboard" className={navClass}>
                             <LayoutDashboard size={16} />
                             Dashboard
                         </NavLink>
 
-                        <NavLink to="/clients" className={navClass}>
+                        <NavLink to="/broker/clients" className={navClass}>
                             <Users size={16} />
                             Clienți
                         </NavLink>
 
-                        <NavLink to="/buildings" className={navClass}>
+                        <NavLink to="/broker/buildings" className={navClass}>
                             <Building2 size={16} />
                             Clădiri
                         </NavLink>
 
-                        <NavLink to="/policies" className={navClass}>
+                        <NavLink to="/broker/policies" className={navClass}>
                             <FileText size={16} />
                             Polițe
                         </NavLink>

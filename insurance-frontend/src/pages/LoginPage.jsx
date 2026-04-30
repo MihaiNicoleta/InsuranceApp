@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Building2 } from "lucide-react";
-import { login, saveAuthToken } from "../services/authService.js";
+import {useState} from "react";
+import {useNavigate} from "react-router-dom";
+import {Building2} from "lucide-react";
+import {login, saveAuthToken} from "../services/authService.js";
 
 const LoginPage = () => {
     const navigate = useNavigate();
@@ -22,10 +22,16 @@ const LoginPage = () => {
 
             saveAuthToken(response.token);
 
-            localStorage.setItem("firstName", "Ion");
-            localStorage.setItem("lastName", "Popescu");
+            localStorage.setItem("email", response.email);
+            localStorage.setItem("role", response.role);
+            localStorage.setItem("firstName", response.firstName);
+            localStorage.setItem("lastName", response.lastName);
 
-            navigate("/dashboard");
+            if (response.role === "ROLE_ADMIN") {
+                navigate("/admin/dashboard");
+            } else {
+                navigate("/broker/dashboard");
+            }
         } catch (err) {
             setError(err.message || "Autentificarea a eșuat.");
         } finally {
@@ -37,8 +43,9 @@ const LoginPage = () => {
         <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
             <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
                 <div className="mb-8 flex flex-col items-center text-center">
-                    <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-600 text-white">
-                        <Building2 size={30} />
+                    <div
+                        className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-600 text-white">
+                        <Building2 size={30}/>
                     </div>
 
                     <h1 className="text-4xl font-bold text-slate-900">
