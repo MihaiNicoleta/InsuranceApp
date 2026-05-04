@@ -11,6 +11,7 @@ import org.example.insuranceapp.web.dto.broker.BrokerPerformanceDTO;
 import org.example.insuranceapp.web.dto.dashboard.AdminDashboardResponseDTO;
 import org.example.insuranceapp.web.dto.geography.CountryDistributionDTO;
 import org.example.insuranceapp.web.dto.policy.RecentPolicyDTO;
+import org.springdoc.core.events.SpringDocAppInitializer;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
@@ -25,6 +26,7 @@ public class AdminDashboardService implements IAdminDashboardService {
     private final BrokerRepository brokerRepository;
     private final PolicyRepository policyRepository;
     private final BuildingRepository buildingRepository;
+    private final SpringDocAppInitializer springDocAppInitializer;
 
     @Override
     public AdminDashboardResponseDTO getDashboard() {
@@ -49,6 +51,8 @@ public class AdminDashboardService implements IAdminDashboardService {
                                 (BigDecimal) row[2]
                         ))
                         .toList();
+
+        System.out.println("result");
 
         return new AdminDashboardResponseDTO(
                 activeBrokers,
