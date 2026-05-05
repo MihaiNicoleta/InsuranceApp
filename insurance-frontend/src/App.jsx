@@ -11,9 +11,9 @@ import ClientsPage from "./pages/ClientsPage.jsx";
 import BuildingsPage from "./pages/BuildingsPage.jsx";
 import PoliciesPage from "./pages/PoliciesPage.jsx";
 import ReportsPage from "./pages/ReportsPage.jsx";
-import BrokersPage from "./pages/BrokersPage.jsx";
 import AdminDashboardPage from "./pages/AdminDashboardPage.jsx";
 import AdminMetadataPage from "./pages/AdminMetadataPage.jsx"
+import AdminBrokersPage from "./pages/AdminBrokersPage.jsx";
 
 function App() {
     return (
@@ -48,8 +48,7 @@ function App() {
                     <Route index element={<Navigate to="/admin/dashboard" replace />} />
                     <Route path="dashboard" element={<AdminDashboardPage />} />
                     <Route path="metadata" element={<AdminMetadataPage />} />
-                    <Route path="reports" element={<ReportsPage />} />
-                    <Route path="brokers" element={<BrokersPage />} />
+                    <Route path="brokers" element={<AdminBrokersPage  />} />
                 </Route>
 
                 <Route path="/" element={<Navigate to="/login" replace />} />

@@ -38,10 +38,6 @@ const AdminNavbar = () => {
                             <Users size={16}/>
                             Brokers
                         </NavLink>
-                        <NavLink to="/admin/reports" className={navClass}>
-                            <ChartBar size={16}/>
-                            Rapoarte
-                        </NavLink>
                     </nav>
                 </div>
                 <div className="flex items-center gap-4">
